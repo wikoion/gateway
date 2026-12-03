@@ -2253,6 +2253,17 @@ spec:
                         required:
                         - name
                         type: object
+                      hashBalanceFactor:
+                        description: |-
+                          HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                          maximum load of each backend endpoint as a percentage of the average load across
+                          all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                          times the average load. When the endpoint a request hashes to is at its maximum,
+                          the request goes to another endpoint instead.
+                          If unset, the load is not bounded. Typical values are between 120 and 200.
+                        format: int32
+                        minimum: 100
+                        type: integer
                       header:
                         description: |-
                           Header configures the header hash policy when the consistent hash type is set to Header.
@@ -8805,6 +8816,17 @@ spec:
                                   required:
                                   - name
                                   type: object
+                                hashBalanceFactor:
+                                  description: |-
+                                    HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                    maximum load of each backend endpoint as a percentage of the average load across
+                                    all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                    times the average load. When the endpoint a request hashes to is at its maximum,
+                                    the request goes to another endpoint instead.
+                                    If unset, the load is not bounded. Typical values are between 120 and 200.
+                                  format: int32
+                                  minimum: 100
+                                  type: integer
                                 header:
                                   description: |-
                                     Header configures the header hash policy when the consistent hash type is set to Header.
@@ -10424,6 +10446,17 @@ spec:
                                   required:
                                   - name
                                   type: object
+                                hashBalanceFactor:
+                                  description: |-
+                                    HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                    maximum load of each backend endpoint as a percentage of the average load across
+                                    all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                    times the average load. When the endpoint a request hashes to is at its maximum,
+                                    the request goes to another endpoint instead.
+                                    If unset, the load is not bounded. Typical values are between 120 and 200.
+                                  format: int32
+                                  minimum: 100
+                                  type: integer
                                 header:
                                   description: |-
                                     Header configures the header hash policy when the consistent hash type is set to Header.
@@ -25688,6 +25721,17 @@ spec:
                                                     required:
                                                     - name
                                                     type: object
+                                                  hashBalanceFactor:
+                                                    description: |-
+                                                      HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                                      maximum load of each backend endpoint as a percentage of the average load across
+                                                      all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                                      times the average load. When the endpoint a request hashes to is at its maximum,
+                                                      the request goes to another endpoint instead.
+                                                      If unset, the load is not bounded. Typical values are between 120 and 200.
+                                                    format: int32
+                                                    minimum: 100
+                                                    type: integer
                                                   header:
                                                     description: |-
                                                       Header configures the header hash policy when the consistent hash type is set to Header.
@@ -27503,6 +27547,17 @@ spec:
                                                     required:
                                                     - name
                                                     type: object
+                                                  hashBalanceFactor:
+                                                    description: |-
+                                                      HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                                      maximum load of each backend endpoint as a percentage of the average load across
+                                                      all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                                      times the average load. When the endpoint a request hashes to is at its maximum,
+                                                      the request goes to another endpoint instead.
+                                                      If unset, the load is not bounded. Typical values are between 120 and 200.
+                                                    format: int32
+                                                    minimum: 100
+                                                    type: integer
                                                   header:
                                                     description: |-
                                                       Header configures the header hash policy when the consistent hash type is set to Header.
@@ -29712,6 +29767,17 @@ spec:
                                               required:
                                               - name
                                               type: object
+                                            hashBalanceFactor:
+                                              description: |-
+                                                HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                                maximum load of each backend endpoint as a percentage of the average load across
+                                                all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                                times the average load. When the endpoint a request hashes to is at its maximum,
+                                                the request goes to another endpoint instead.
+                                                If unset, the load is not bounded. Typical values are between 120 and 200.
+                                              format: int32
+                                              minimum: 100
+                                              type: integer
                                             header:
                                               description: |-
                                                 Header configures the header hash policy when the consistent hash type is set to Header.
@@ -31637,6 +31703,17 @@ spec:
                                         required:
                                         - name
                                         type: object
+                                      hashBalanceFactor:
+                                        description: |-
+                                          HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                          maximum load of each backend endpoint as a percentage of the average load across
+                                          all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                          times the average load. When the endpoint a request hashes to is at its maximum,
+                                          the request goes to another endpoint instead.
+                                          If unset, the load is not bounded. Typical values are between 120 and 200.
+                                        format: int32
+                                        minimum: 100
+                                        type: integer
                                       header:
                                         description: |-
                                           Header configures the header hash policy when the consistent hash type is set to Header.
@@ -35428,6 +35505,17 @@ spec:
                                     required:
                                     - name
                                     type: object
+                                  hashBalanceFactor:
+                                    description: |-
+                                      HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                      maximum load of each backend endpoint as a percentage of the average load across
+                                      all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                      times the average load. When the endpoint a request hashes to is at its maximum,
+                                      the request goes to another endpoint instead.
+                                      If unset, the load is not bounded. Typical values are between 120 and 200.
+                                    format: int32
+                                    minimum: 100
+                                    type: integer
                                   header:
                                     description: |-
                                       Header configures the header hash policy when the consistent hash type is set to Header.
@@ -37099,6 +37187,17 @@ spec:
                                     required:
                                     - name
                                     type: object
+                                  hashBalanceFactor:
+                                    description: |-
+                                      HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                      maximum load of each backend endpoint as a percentage of the average load across
+                                      all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                      times the average load. When the endpoint a request hashes to is at its maximum,
+                                      the request goes to another endpoint instead.
+                                      If unset, the load is not bounded. Typical values are between 120 and 200.
+                                    format: int32
+                                    minimum: 100
+                                    type: integer
                                   header:
                                     description: |-
                                       Header configures the header hash policy when the consistent hash type is set to Header.
@@ -39110,6 +39209,17 @@ spec:
                                           required:
                                           - name
                                           type: object
+                                        hashBalanceFactor:
+                                          description: |-
+                                            HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                            maximum load of each backend endpoint as a percentage of the average load across
+                                            all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                            times the average load. When the endpoint a request hashes to is at its maximum,
+                                            the request goes to another endpoint instead.
+                                            If unset, the load is not bounded. Typical values are between 120 and 200.
+                                          format: int32
+                                          minimum: 100
+                                          type: integer
                                         header:
                                           description: |-
                                             Header configures the header hash policy when the consistent hash type is set to Header.
@@ -41245,6 +41355,17 @@ spec:
                                     required:
                                     - name
                                     type: object
+                                  hashBalanceFactor:
+                                    description: |-
+                                      HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+                                      maximum load of each backend endpoint as a percentage of the average load across
+                                      all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+                                      times the average load. When the endpoint a request hashes to is at its maximum,
+                                      the request goes to another endpoint instead.
+                                      If unset, the load is not bounded. Typical values are between 120 and 200.
+                                    format: int32
+                                    minimum: 100
+                                    type: integer
                                   header:
                                     description: |-
                                       Header configures the header hash policy when the consistent hash type is set to Header.

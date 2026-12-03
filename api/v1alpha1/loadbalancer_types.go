@@ -142,6 +142,18 @@ type ConsistentHash struct {
 	// +kubebuilder:default=65537
 	// +optional
 	TableSize *uint64 `json:"tableSize,omitempty"`
+
+	// HashBalanceFactor enables consistent hashing with bounded loads. It sets the
+	// maximum load of each backend endpoint as a percentage of the average load across
+	// all endpoints. For example, with a value of 150 no endpoint gets more than 1.5
+	// times the average load. When the endpoint a request hashes to is at its maximum,
+	// the request goes to another endpoint instead.
+	// If unset, the load is not bounded. Typical values are between 120 and 200.
+	//
+	// +kubebuilder:validation:Minimum=100
+	// +optional
+	// +notImplementedHide
+	HashBalanceFactor *uint32 `json:"hashBalanceFactor,omitempty"`
 }
 
 // Header defines the header hashing configuration for consistent hash based
