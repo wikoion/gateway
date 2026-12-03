@@ -1,0 +1,1 @@
+Added `hashBalanceFactor` to the `ConsistentHash` load balancer settings in `BackendTrafficPolicy`, which sets Envoy's `hash_balance_factor` to enable consistent hashing with bounded loads. Each endpoint's load is capped at this percentage of the average load across all endpoints, and requests that hash to an endpoint at its cap go to another endpoint instead.

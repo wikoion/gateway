@@ -471,6 +471,8 @@ func buildConsistentHashLoadBalancer(policy egv1a1.LoadBalancer) (*ir.Consistent
 		consistentHash.TableSize = tableSize
 	}
 
+	consistentHash.HashBalanceFactor = policy.ConsistentHash.HashBalanceFactor
+
 	switch policy.ConsistentHash.Type {
 	case egv1a1.SourceIPConsistentHashType:
 		consistentHash.SourceIP = new(true)

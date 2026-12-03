@@ -7,6 +7,7 @@ backendTrafficPolicies:
   spec:
     loadBalancer:
       consistentHash:
+        hashBalanceFactor: 150
         tableSize: 524287
         type: SourceIP
       type: ConsistentHash
@@ -885,6 +886,7 @@ xdsIR:
         traffic:
           loadBalancer:
             consistentHash:
+              hashBalanceFactor: 150
               sourceIP: true
               tableSize: 524287
     readyListener:

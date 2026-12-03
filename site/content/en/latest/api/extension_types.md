@@ -1343,6 +1343,7 @@ _Appears in:_
 | `cookie` | _[Cookie](#cookie)_ |  false  |  | Cookie configures the cookie hash policy when the consistent hash type is set to Cookie. |
 | `queryParams` | _[QueryParam](#queryparam) array_ |  false  |  | QueryParams configures the query parameter hash policy when the consistent hash type is set to QueryParams. |
 | `tableSize` | _integer_ |  false  | 65537 | The table size for consistent hashing, must be prime number limited to 5000011. |
+| `hashBalanceFactor` | _integer_ |  false  |  | HashBalanceFactor enables consistent hashing with bounded loads. It sets the<br />maximum load of each backend endpoint as a percentage of the average load across<br />all endpoints. For example, with a value of 150 no endpoint gets more than 1.5<br />times the average load. When the endpoint a request hashes to is at its maximum,<br />the request goes to another endpoint instead.<br />If unset, the load is not bounded. Typical values are between 120 and 200. |
 
 
 #### ConsistentHashType

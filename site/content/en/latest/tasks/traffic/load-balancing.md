@@ -915,6 +915,68 @@ curl -v --header "Host: www.example.com" http://${GATEWAY_HOST}/cookie
  "pod": "backend-69fcff487f-5dxz9"
 ```
 
+### Bounded Load
+
+Consistent hashing ignores load, so a client that sends a lot of requests, or many clients behind one NAT address,
+can overload the endpoint they hash to. Set `hashBalanceFactor` to enable [consistent hashing with bounded loads][].
+It caps the load of each endpoint as a percentage of the average load across all endpoints, and requests that hash
+to an endpoint at its cap go to another endpoint instead. With `150`, no endpoint gets more than 1.5 times the
+average load. The value must be at least `100`, and typical values are between `120` and `200`.
+
+Each Envoy proxy only counts its own active requests, so with several Envoy replicas the cap applies per replica.
+Lower values spread the load more evenly, but Envoy checks more endpoints for each request.
+
+This example adds a bounded load to the Source IP policy above.
+
+{{< tabpane text=true >}}
+{{% tab header="Apply from stdin" %}}
+
+```shell
+cat <<EOF | kubectl apply -f -
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: source-ip-policy
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: source-ip-route
+  loadBalancer:
+    type: ConsistentHash
+    consistentHash:
+      type: SourceIP
+      hashBalanceFactor: 150
+EOF
+```
+
+{{% /tab %}}
+{{% tab header="Apply from file" %}}
+Save and apply the following resource to your cluster:
+
+```yaml
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: source-ip-policy
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: source-ip-route
+  loadBalancer:
+    type: ConsistentHash
+    consistentHash:
+      type: SourceIP
+      hashBalanceFactor: 150
+```
+
+{{% /tab %}}
+{{< /tabpane >}}
+
 ## Endpoint Override
 
 This example will create a Load Balancer with Endpoint Override functionality via [BackendTrafficPolicy][].
@@ -1050,3 +1112,4 @@ You should see requests distributed across different pods using the round robin 
 [GRPCRoute]: https://gateway-api.sigs.k8s.io/reference/api-types/grpcroute/
 [Hey project]: https://github.com/rakyll/hey
 [Maglev]: https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers#maglev
+[consistent hashing with bounded loads]: https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/load_balancing_policies/common/v3/common.proto#envoy-v3-api-field-extensions-load-balancing-policies-common-v3-consistenthashinglbconfig-hash-balance-factor

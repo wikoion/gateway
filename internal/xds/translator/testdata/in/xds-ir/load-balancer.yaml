@@ -254,3 +254,17 @@ http:
         - host: "1.2.3.4"
           port: 50000
         name: "seventeenth-route-dest/backend/0"
+  - name: "eighteenth-route"
+    hostname: "*"
+    traffic:
+      loadBalancer:
+        consistentHash:
+          sourceIP: true
+          hashBalanceFactor: 150
+    destination:
+      name: "eighteenth-route-dest"
+      settings:
+      - endpoints:
+        - host: "1.2.3.4"
+          port: 50000
+        name: "eighteenth-route-dest/backend/0"

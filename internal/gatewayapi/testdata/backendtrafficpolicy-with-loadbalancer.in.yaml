@@ -166,6 +166,7 @@ backendTrafficPolicies:
         consistentHash:
           type: SourceIP
           tableSize: 524287
+          hashBalanceFactor: 150
   - apiVersion: gateway.envoyproxy.io/v1alpha1
     kind: BackendTrafficPolicy
     metadata:

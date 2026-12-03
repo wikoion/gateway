@@ -152,7 +152,6 @@ type ConsistentHash struct {
 	//
 	// +kubebuilder:validation:Minimum=100
 	// +optional
-	// +notImplementedHide
 	HashBalanceFactor *uint32 `json:"hashBalanceFactor,omitempty"`
 }
 

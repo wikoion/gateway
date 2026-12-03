@@ -500,6 +500,11 @@ func buildXdsCluster(args *xdsClusterArgs) (*buildClusterResult, error) {
 		if args.loadBalancer.ConsistentHash.TableSize != nil {
 			consistentHash.TableSize = wrapperspb.UInt64(*args.loadBalancer.ConsistentHash.TableSize)
 		}
+		if args.loadBalancer.ConsistentHash.HashBalanceFactor != nil {
+			consistentHash.ConsistentHashingLbConfig = &commonv3.ConsistentHashingLbConfig{
+				HashBalanceFactor: wrapperspb.UInt32(*args.loadBalancer.ConsistentHash.HashBalanceFactor),
+			}
+		}
 		// Enable locality weighted load balancing for Maglev when weighted zones are configured
 		if len(args.loadBalancer.WeightedZones) > 0 {
 			consistentHash.LocalityWeightedLbConfig = &commonv3.LocalityLbConfig_LocalityWeightedLbConfig{}
